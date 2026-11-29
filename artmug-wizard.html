@@ -238,6 +238,35 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--ink)
 .pill[aria-pressed="true"]{background:var(--acc2);border-color:var(--acc2);color:#fff;font-weight:700;transform:translateY(-1px)}
 .pill-cnt{font-size:12px;color:var(--ink3);margin-left:auto;font-family:var(--num);font-size:14px}
 
+/* 아트머그 원문 안내 · 옵션 세부 */
+.og-am{list-style:none;display:flex;flex-direction:column;gap:5px;margin-bottom:10px}
+.og-am li{display:flex;gap:7px;font-size:12.5px;color:var(--acc2-ink);background:var(--acc2-soft);padding:8px 11px;border-radius:10px;line-height:1.5}
+.og-am li::before{content:'i';flex-shrink:0;width:17px;height:17px;border-radius:50%;background:var(--acc2);color:#fff;font-size:11px;font-weight:900;font-style:italic;display:grid;place-items:center;margin-top:1px;font-family:Georgia,serif}
+.det{display:block;font-size:11.5px;color:var(--ink3);line-height:1.45;margin-top:1px}
+.opt .det{padding-right:22px}
+.pdet{font-size:11px;opacity:.75}
+/* 다른 옵션도 보기 */
+.more{margin-top:16px;border-radius:16px;border:1.5px dashed var(--line);background:var(--surface2)}
+.more>summary{list-style:none;display:flex;align-items:center;gap:10px;padding:14px 16px;min-height:52px;cursor:pointer;font-weight:900;font-size:14.5px}
+.more>summary::-webkit-details-marker{display:none}
+.more-t{flex:1;display:flex;flex-direction:column}
+.more-t small{font-size:11.5px;font-weight:500;color:var(--ink3);margin-top:2px}
+.more-n{min-width:28px;height:28px;border-radius:999px;background:var(--acc);color:var(--on-acc);display:grid;place-items:center;font-family:var(--num);font-size:15px;transition:transform .3s var(--ease)}
+.more[open]>summary .more-n{transform:rotate(45deg)}
+.more[open]{border-style:solid}
+.more>.more-d{padding:0 16px 4px;font-size:12.5px;color:var(--ink2)}
+.more>.og{padding-left:16px;padding-right:16px}
+.more[open]>.og{animation:ntIn .4s var(--ease)}
+/* 포트폴리오 카테고리 탭 */
+.port-tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-bottom:10px;padding:2px}
+.port-tabs::-webkit-scrollbar{display:none}
+.port-tab{flex-shrink:0;display:flex;flex-direction:column;align-items:flex-start;min-height:44px;padding:8px 14px;border-radius:14px;background:var(--surface);border:1.5px solid var(--line);text-align:left;transition:all .25s var(--ease)}
+.port-tab .pt-nm{font-family:var(--num);font-weight:700;font-size:15px;letter-spacing:.04em;line-height:1.1}
+.port-tab .pt-sub{font-size:11px;color:var(--ink3)}
+.port-tab .pt-cnt{font-family:var(--num);font-size:12px;color:var(--acc-ink)}
+.port-tab[aria-selected="true"]{border-color:var(--acc);background:var(--acc-soft)}
+.port-cap .tg{font-size:10.5px;font-weight:700;color:var(--acc-ink);background:var(--acc-soft);padding:2px 7px;border-radius:999px;margin-left:4px}
+
 /* 작업순서 + 공지 */
 .wo{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;counter-reset:wo}
 @media (max-width:620px){.wo{grid-template-columns:repeat(2,1fr)}}
@@ -408,7 +437,7 @@ body.cD .flow{position:relative;padding-left:34px}
 body.cD .flow::before{content:'';position:absolute;left:13px;top:10px;bottom:10px;width:2px;background:var(--line);border-radius:2px}
 body.cD .flow::after{content:'';position:absolute;left:13px;top:10px;width:2px;height:var(--rail,0px);background:linear-gradient(var(--acc),var(--acc2));border-radius:2px;
   box-shadow:0 0 12px var(--acc);transition:height .9s var(--ease)}
-body.cD .st{overflow:visible}
+body.cD .st{overflow:visible;z-index:1}   /* 마디(번호)가 빛줄기 위에 오도록 */
 body.cD .st-num{position:absolute;left:-34px;top:16px;width:28px;height:28px;font-size:14px;background:var(--surface2);color:var(--ink3);border:2px solid var(--line);z-index:1;transition:all .4s}
 body.cD .st.cur .st-num{background:var(--acc);color:var(--on-acc);border-color:var(--acc);animation:node 2s infinite}
 body.cD .st.done:not(.cur) .st-num{background:var(--acc2);color:#0D1430;border-color:var(--acc2)}
@@ -480,6 +509,7 @@ body.cD .mbar{background:rgba(21,30,66,.95);border:1px solid var(--line)}
     <div class="sec-head"><div><div class="sec-jp">ポートフォリオ</div><h2 class="sec-title" id="t-port"></h2></div><div class="sec-line"></div><span class="sec-badge" id="b-port"></span></div>
     <div class="port-msg" id="portMsg"></div>
     <div id="portWrap" hidden>
+      <div class="port-tabs" id="portTabs" role="tablist" hidden></div>
       <div class="port-stage">
         <img id="portImg" alt="" decoding="async">
         <button class="port-nav prev" onclick="pcNav(-1)" aria-label="이전 작품">‹</button>
@@ -546,7 +576,8 @@ var UI={
     agree:'작업 범위·저작권·기한 안내를 모두 확인했어요',
     needAgree:'안내를 확인했다는 체크가 필요해요', needOutfit:'신의상 · 신헤어 중 하나를 골라 주세요', needAny:'옵션을 하나 이상 골라 주세요',
     needPath:'먼저 작업 종류를 골라 주세요',
-    pathDrop:'선택한 종류에 없는 옵션은 비웠어요',
+    more:'다른 옵션도 보기', moreD:'고른 종류와 상관없이 모든 메뉴를 여기서 고를 수 있어요.', amTtl:'아트머그 안내', draft:'작성하던 신청서를 이어서 불러왔어요',
+    catAll:'전체',
     sumWrite:function(n){return n?('설명 '+n+'칸 작성'):'나중에 쓸게요';}, sumOpt:function(n,t){return n+'개 선택 · '+t+'원';}, sumAgree:'확인했어요',
     trayH:'내 주문', trayNone:'아직 고른 종류가 없어요', optional:'선택', infoTtl:'신청 정보', mbarNext:'다음 단계'
   },
@@ -580,7 +611,8 @@ var UI={
     agree:'I have read the scope, copyright and turnaround notes',
     needAgree:'Please tick the confirmation box', needOutfit:'Please choose a new outfit or hairstyle', needAny:'Please choose at least one option',
     needPath:'Please choose a request type first',
-    pathDrop:'Options not in this type were cleared',
+    more:'See other options', moreD:'Every menu item can be chosen here, whatever type you picked.', amTtl:'Artmug notes', draft:'Your unfinished form was restored',
+    catAll:'All',
     sumWrite:function(n){return n?(n+' field'+(n>1?'s':'')+' written'):'Will write later';}, sumOpt:function(n,t){return n+' selected · ₩'+t;}, sumAgree:'Confirmed',
     trayH:'My order', trayNone:'No type chosen yet', optional:'Optional', infoTtl:'Your details', mbarNext:'Next step'
   }
@@ -1107,6 +1139,42 @@ var DATA={
  "portfolioOrder": []
 };
 var STEPS=DATA.steps;
+
+/* ════════ 아트머그 상품 페이지에만 있던 문구 ════════
+   commission.json 에는 없고 아트머그 옵션 목록(data/artmug_prices.json)에만 있는 0원 안내문·옵션 세부설명.
+   지금 문구는 사람이 읽기 좋게 옮겨 두었고(AM_SEC / AM_ITEM),
+   아트머그 쪽 문구가 바뀌거나 새로 생기면 아래 스냅샷과 비교해 **원문 그대로** 자동으로 덧붙인다 → 누락 불가. */
+var AM_SEC={
+  base:['★Live 2D 일러스트 강의 오픈기념 할인중!','베이스가 될 인체는 절대 다른 캐릭터의 인체나 파츠를 재사용하지 않습니다.'],
+  rig:['리깅작가님과 꼭 먼저 대화 부탁드려요!','리깅은 리깅작가님께 따로 신청해주셔야 합니다!'],
+  debut:['신청 전에 미리 문의 부탁드립니다. 작업 후 홍보 겸 작가 SNS에 게시됩니다.'],
+  etc:['저작권 구매 — 단순히 유튜브와 스트리밍 진행만으로 구매하실 필요 없습니다. 추가적인 상업성 수익을 목표로 할 때만 구입해 주세요. 긴가민가 하시면 꼭 먼저 여쭤봐 주세요!']
+};
+var AM_ITEM={
+  a3:'꼭 문의 먼저 부탁드립니다!', a4:'소품 포함 · 꼭 문의 먼저 부탁드립니다!', a6:'구성에 따라 다릅니다. 문의해 주세요.',
+  d1:'신청 전 문의 부탁드립니다.', e1:'버츄얼 사용권 X',
+  e3:'아트머그 및 SNS에 작업물과 삼면도가 게시되지 않습니다. 저작권 구매 시 마음대로 설정하셔도 상관없습니다.',
+  x7:'하이라이트 사라짐', x8:'공포, 멘헤라 등'
+};
+var AMP0={"_주석": "아트머그 가격 스냅샷. 가격수집.py 가 자동 생성. 손으로 고치지 말 것.", "uid": 27120, "fetchedAt": "2026-09-02T01:52:06+09:00", "count": 42, "prices": {"12166956": {"n": "강의 오픈기념 20만원 할인!(전신) 협업용", "p": 1050000, "g": "★Live 2D 일러스트 강의 오픈기념 할인중!"}, "12166957": {"n": "강의 오픈기념 20만원 할인!(전신)", "p": 1100000, "g": "★Live 2D 일러스트 강의 오픈기념 할인중!"}, "12155207": {"n": "베이스가 될 인체는 절대 다른 캐릭터의 인체나 파츠를 재사용하지 않습니다.", "p": 0, "g": "★Live 2D 일러스트 강의 오픈기념 할인중!"}, "12130521": {"n": "반신 (리깅X)", "p": 850000, "g": "★Live 2D 일러스트 강의 오픈기념 할인중!"}, "12235680": {"n": "신의상", "p": 400000, "g": "신의상"}, "12249675": {"n": "신헤어", "p": 300000, "g": "신의상"}, "12235681": {"n": "나체파츠 (얼굴 제외. 기존보다 의상 면적이 작아지는 등 기존 모델 파일에 없는 나체가 필요한 경우)", "p": 100000, "g": "신의상"}, "12235682": {"n": "기존 제가 작업한 모델이 아닐경우", "p": 50000, "g": "신의상"}, "12249676": {"n": "신의상+헤어 세트 (디자인에 따라 추가금이 발생할 수 있습니다.)", "p": 700000, "g": "신의상"}, "12130895": {"n": "하예나 님 리깅 +일러스트(전신) (5만원할인)", "p": 800000, "g": "♥리깅 추가"}, "12136645": {"n": "모몬 님 리깅 +일러스트(전신) [표정 리깅 전부 무료+(5만원할인)]", "p": 900000, "g": "♥리깅 추가"}, "12147114": {"n": "피니 님 리깅 +일러스트(전신) (5만원할인)", "p": 1300000, "g": "♥리깅 추가"}, "12147115": {"n": "리깅작가님과 꼭 먼저 대화 부탁드려요!", "p": 0, "g": "♥리깅 추가"}, "12166980": {"n": "리깅은 리깅작가님께 따로 신청해주셔야 합니다!", "p": 0, "g": "♥리깅 추가"}, "12131269": {"n": "디 자인, 전신, 알몸파츠(추후 신의상에 용의), 게임기, 저작권(리깅x)+기본표정파츠 전체", "p": 1950000, "g": "ㅁ일러스트 풀옵션"}, "11905300": {"n": "3면도(단색채색)", "p": 200000, "g": "추가"}, "11905302": {"n": "표정 및 얼굴 파츠 추가", "p": 10000, "g": "추가"}, "11905304": {"n": "의상추가(전신)(꼭 문의 먼저 부탁드립니다!)", "p": 400000, "g": "추가"}, "11905305": {"n": "악세서리 파츠 추가(소품 포함) (꼭 문의 먼저 부탁드립니다!)", "p": 10000, "g": "추가"}, "11905306": {"n": "게임기 파츠 및 맞춤 손과 팔", "p": 150000, "g": "추가"}, "11945298": {"n": "헤어 추가(구성에따라 다릅니다 문의해주세요)", "p": 300000, "g": "추가"}, "12153225": {"n": "동물귀", "p": 20000, "g": "추가"}, "12153226": {"n": "꼬리", "p": 10000, "g": "추가"}, "12249724": {"n": "나체파츠 (추후 신의상에 용의, 완전한 알몸)", "p": 100000, "g": "추가"}, "12249725": {"n": "겉옷 on/off", "p": 50000, "g": "추가"}, "12177082": {"n": "신청 전엠 미리 문의부탁드립니다. 작업후 홍보겸 작가sns게시", "p": 0, "g": "데뷔축전"}, "12090219": {"n": "데뷔축전 전신(신청 전 문의 부탁드립니다.)", "p": 350000, "g": "데뷔축전"}, "12177083": {"n": "데뷔축전 (장패드 및 상업적 사용용)", "p": 550000, "g": "데뷔축전"}, "11905307": {"n": "굿즈 제작,모델양도,상업적 사용 용도 입니다. (버츄얼 사용권X)", "p": 400000, "g": "저작권 구매"}, "12153621": {"n": "단순히 유튜브와 스트리밍 진행만으로 구매하실 필요 없습니다. 추가적인 상업성 수익을 목표로 할때만 구입해주세요 긴가민가 하시면 꼭 먼저 여쭤봐주세요!", "p": 0, "g": "저작권 구매"}, "11905312": {"n": "7일", "p": 500000, "g": "빠른마감"}, "11937775": {"n": "아트머그 및 SNS에 작업물과 삼면도가 게시되지 않습니다. 저작권 구매시 마음대로 설정하셔도 상관없습니다.", "p": 100000, "g": "작품 비공개"}, "12130007": {"n": "빠직", "p": 0, "g": "기본제공 표정 선택", "f": 1}, "12130008": {"n": "정색(얼굴 어두워짐)", "p": 0, "g": "기본제공 표정 선택", "f": 1}, "12130009": {"n": "반짝이는눈", "p": 0, "g": "기본제공 표정 선택", "f": 1}, "12130010": {"n": "하트눈", "p": 0, "g": "기본제공 표정 선택", "f": 1}, "12130011": {"n": "눈물", "p": 0, "g": "기본제공 표정 선택", "f": 1}, "12130012": {"n": "땀", "p": 0, "g": "기본제공 표정 선택", "f": 1}, "12130013": {"n": "죽은눈(하이라이트 사라짐)", "p": 0, "g": "기본제공 표정 선택", "f": 1}, "12130014": {"n": "동공작아짐 (공포, 멘헤라,등)", "p": 0, "g": "기본제공 표정 선택", "f": 1}, "12209034": {"n": "볼빵빵", "p": 0, "g": "기본제공 표정 선택", "f": 1}, "12249726": {"n": "진한 홍조", "p": 0, "g": "기본제공 표정 선택", "f": 1}}};   /* 위 문구를 옮겨 적을 때의 아트머그 스냅샷 */
+var AMM0={"_주석": "커미션편집 탭이 쓰지 않는 파일. commission.json 항목 id -> 아트머그 옵션 id.", "_uid": 27120, "map": {"b1": "12166956", "b2": "12166957", "b3": "12130521", "b4": "12131269", "r1": "12130895", "r2": "12136645", "r3": "12147114", "x1": "12130007", "x2": "12130008", "x3": "12130009", "x4": "12130010", "x5": "12130011", "x6": "12130012", "x7": "12130013", "x8": "12130014", "x9": "12209034", "a2": "11905302", "a3": "11905304", "a4": "11905305", "a5": "11905306", "a6": "11945298", "a8": "12153225", "a9": "12153226", "a10": "11905300", "add_mqa7prr6": "12249724", "d1": "12090219", "d2": "12177083", "e1": "11905307", "e2": "11905312", "e3": "11937775", "nf1": "12235680", "nf2": "12249675", "nf3": "12249676", "nf4": "12235681", "nf5": "12235682", "x10": "12249726", "add_mqbswruz": "12249725"}};
+var AM_GEN=[];   /* 어느 섹션에도 붙일 수 없는 아트머그 문구 → 안내 단계에 */
+function amNorm(t){return String(t||'').replace(/[\s\p{P}\p{S}_]+/gu,'');}
+function amMerge(prices,map){
+  if(!prices||!map) return;
+  var rev={}; Object.keys(map).forEach(function(k){rev[map[k]]=k;});
+  var secOf=function(itemId){var f=null;DATA.sections.forEach(function(s){s.items.forEach(function(i){if(i.id===itemId)f=s;});});return f;};
+  Object.keys(prices).forEach(function(aid){
+    var e=prices[aid], old=AMP0.prices[aid];
+    if(old&&old.n===e.n&&old.g===e.g) return;                 // 이미 옮겨 적은 문구
+    var itemId=rev[aid], sec=itemId&&secOf(itemId);
+    if(sec){ var it=sec.items.find(function(i){return i.id===itemId;});
+      if(amNorm(it.ko).indexOf(amNorm(e.n))<0) AM_ITEM[itemId]=(AM_ITEM[itemId]?AM_ITEM[itemId]+' · ':'')+'아트머그: '+e.n; return; }
+    var gsec=null; Object.keys(prices).forEach(function(o){ if(!gsec&&prices[o].g===e.g&&rev[o]) gsec=secOf(rev[o]); });
+    var line=e.n+(e.p?' · '+won(e.p)+'원':'');
+    if(gsec){ (AM_SEC[gsec.id]=AM_SEC[gsec.id]||[]).push(line); } else AM_GEN.push('['+clean(e.g)+'] '+line);
+  });
+}
 var GH={user:'Tmabe',repo:'momuuko',folder:'portfolio'};
 
 /* ════════ 상태 ════════ */
@@ -1144,7 +1212,7 @@ function setLang(l){
   $('langKo').setAttribute('aria-pressed',l==='ko'); $('langEn').setAttribute('aria-pressed',l==='en');
   renderAll();
 }
-function renderAll(){renderUI();renderChips();renderSlots();renderFlow();rebuild();if(imgs.length)pcShow(lbIdx);}
+function renderAll(){renderUI();renderChips();renderSlots();renderFlow();rebuild();if(PORT)renderPortTabs();if(imgs.length)pcShow(lbIdx);}
 function renderUI(){
   var u=UI[lang];
   set('heroBadge',clean(DATA.hero?L(DATA.hero,'badge'):u.heroBadge));
@@ -1230,7 +1298,9 @@ function renderFlow(){
   DATA.notice.forEach(function(n){
     nh+='<details class="nt"><summary><span class="nt-ico" aria-hidden="true">'+n.ico+'</span>'+L(n,'q')+'<span class="nt-arr" aria-hidden="true">▼</span></summary><div class="nt-a">'+L(n,'a')+'</div></details>';
   });
-  nh+='</div><label class="agree"><input type="checkbox" id="agree"'+(agreed?' checked':'')+' onchange="agreed=this.checked;rebuild()"> '+u.agree+'</label>';
+  nh+='</div>';
+  if(AM_GEN.length) nh+='<div class="blk-ttl">'+u.amTtl+'</div><ul class="og-am">'+AM_GEN.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>';
+  nh+='<label class="agree"><input type="checkbox" id="agree"'+(agreed?' checked':'')+' onchange="agreed=this.checked;rebuild()"> '+u.agree+'</label>';
   h+=stepShell(3,u.s3t,u.s3d,nh+footer(3));
 
   /* STEP 5 — 남은 신청 정보 + 미리보기 + 복사 */
@@ -1252,8 +1322,14 @@ function renderFlow(){
 }
 
 function optsStepHTML(){
-  var u=UI[lang], oh='';
-  pathSecs(pathObj()).forEach(function(sec){ oh+=renderSec(sec); });
+  var u=UI[lang], oh='', main=pathSecs(pathObj()), on={};
+  main.forEach(function(sec){ on[sec.id]=1; oh+=renderSec(sec); });
+  var rest=DATA.sections.filter(function(s){return !on[s.id];});
+  if(rest.length){
+    var picked=rest.some(function(s){var v=sel[s.id];return v&&(typeof v!=='object'||Object.keys(v).length);});
+    oh+='<details class="more"'+(picked?' open':'')+'><summary><span class="more-t">'+u.more+'<small>'+rest.map(function(s){return clean(s[lang]);}).join(' · ')+'</small></span><span class="more-n">'+rest.length+'</span></summary>'+
+        '<p class="more-d">'+u.moreD+'</p>'+rest.map(renderSec).join('')+'</details>';
+  }
   return stepShell(2,u.s2t,u.s2d,oh+footer(2,{total:true}));
 }
 function renderSec(sec){
@@ -1263,12 +1339,13 @@ function renderSec(sec){
   if(sec.type==='expr') h+='<span class="pill-cnt" id="exprCnt"></span>';
   h+='</div>';
   var note=clean(L(sec,'note')); if(note) h+='<div class="og-note">'+note+'</div>';
+  var am=AM_SEC[sec.id]; if(am&&am.length) h+='<ul class="og-am">'+am.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>';
   if(sec.type==='radio'){
     h+='<div class="opts" role="radiogroup">';
     sec.items.forEach(function(it){
       var sub=clean(L(it,'sub'));
       h+='<button type="button" class="opt" role="radio" id="oc-'+it.id+'" aria-pressed="'+(sel[sec.id]===it.id)+'" aria-checked="'+(sel[sec.id]===it.id)+'" onclick="pickRadio(\''+sec.id+'\',\''+it.id+'\')">'+
-         '<span class="n">'+it[lang]+'</span><span class="p">'+won(it.p)+'<small>'+u.won+'</small></span>'+(sub?'<span class="sub">'+sub+'</span>':'')+'</button>';
+         '<span class="n">'+it[lang]+'</span>'+det(it)+'<span class="p">'+won(it.p)+'<small>'+u.won+'</small></span>'+(sub?'<span class="sub">'+sub+'</span>':'')+'</button>';
     });
     h+='</div>';
   } else if(sec.type==='qty'||sec.type==='pill'){
@@ -1276,7 +1353,7 @@ function renderSec(sec){
     sec.items.forEach(function(it){
       var q=(sel[sec.id]&&sel[sec.id][it.id])||0;
       h+='<div class="qty'+(q>0?' on':'')+'" id="qi-'+it.id+'">'+
-         '<button type="button" class="qty-t" onclick="setQtyVal(\''+sec.id+'\',\''+it.id+'\','+(q>0?0:1)+')" id="qt-'+it.id+'"><span class="qty-n">'+it[lang]+'</span><span class="qty-p" id="qp-'+it.id+'">'+qtyPrice(it,q)+'</span></button>'+
+         '<button type="button" class="qty-t" onclick="setQtyVal(\''+sec.id+'\',\''+it.id+'\','+(q>0?0:1)+')" id="qt-'+it.id+'"><span class="qty-n">'+it[lang]+'</span>'+det(it)+'<span class="qty-p" id="qp-'+it.id+'">'+qtyPrice(it,q)+'</span></button>'+
          '<div class="qc"><button type="button" aria-label="−" onclick="setQty(\''+sec.id+'\',\''+it.id+'\',-1)">−</button><span id="qn-'+it.id+'" aria-live="polite">'+q+'</span>'+
          '<button type="button" class="plus" aria-label="+" onclick="setQty(\''+sec.id+'\',\''+it.id+'\',1)">＋</button></div></div>';
     });
@@ -1286,13 +1363,14 @@ function renderSec(sec){
     sec.items.forEach(function(it){
       var on=!!(sel[sec.id]&&sel[sec.id][it.id]);
       var price=sec.type==='expr'?'':' <b>+'+won(it.p)+'</b>';
-      h+='<button type="button" class="pill" id="pl-'+it.id+'" aria-pressed="'+on+'" onclick="togglePill(\''+sec.id+'\',\''+it.id+'\')">'+it[lang]+price+'</button>';
+      h+='<button type="button" class="pill" id="pl-'+it.id+'" aria-pressed="'+on+'" onclick="togglePill(\''+sec.id+'\',\''+it.id+'\')">'+it[lang]+(AM_ITEM[it.id]?' <small class="pdet">('+esc(AM_ITEM[it.id])+')</small>':'')+price+'</button>';
     });
     h+='</div>';
   }
   var hs=hintLines(L(sec,'hint')); if(hs.length) h+='<ul class="og-hints">'+hs.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>';
   return h+'</div>';
 }
+function det(it){return AM_ITEM[it.id]?'<span class="det">'+esc(AM_ITEM[it.id])+'</span>':'';}
 function qtyPrice(it,q){return won(it.p)+' '+UI[lang].won+(q>1?' × '+q+' = '+won(it.p*q):'');}
 
 function renderProg(){
@@ -1350,17 +1428,12 @@ function goStep(i,dir,fresh){
 }
 function headClick(i){ if(i!==cur&&i<=reached) goStep(i); }
 function setPath(id){
-  var prev=path, dropped=false;
+  /* 종류를 바꿔도 고른 옵션은 지우지 않는다 — 모든 메뉴는 어느 종류에서든 "다른 옵션도 보기"로 닿는다 */
   path=id;
-  if(prev&&prev!==id){
-    var keep={}; pathSecs(pathObj()).forEach(function(s){keep[s.id]=1;});
-    Object.keys(sel).forEach(function(k){ if(!keep[k]){ if(sel[k]&&(typeof sel[k]!=='object'||Object.keys(sel[k]).length)) dropped=true; delete sel[k]; } });
-  }
   /* 옵션 단계만 새로 그린다 — 다른 단계의 입력·애니메이션은 그대로 */
   document.querySelectorAll('.path').forEach(function(b,k){ var on=PATHS[k].id===id; b.setAttribute('aria-pressed',on); b.classList.toggle('dim',!on); });
   var o=$('st2'); if(o) o.outerHTML=optsStepHTML();
   applyVis(0);
-  if(dropped) toast(UI[lang].pathDrop);
   rebuild();
   if(cur===0) setTimeout(function(){goNext(0);},RM?0:420);
 }
@@ -1426,6 +1499,7 @@ function setQtyVal(secId,itId,val){
 }
 function resetForm(){
   sel={}; vals={}; agreed=false; path=null; reached=0; cur=0;
+  try{localStorage.removeItem(DRAFT_KEY);}catch(e){}
   renderFlow(); rebuild(); toast(UI[lang].resetDone); scrollToEl($('order'));
 }
 
@@ -1508,8 +1582,22 @@ function rebuild(){
   if(body){ if(!r.any){body.textContent=u.emptyPreview;body.classList.add('empty');} else {body.textContent=r.text;body.classList.remove('empty');} }
   var mb=$('mbarBtn'); if(mb){ mb.textContent=cur===4?u.copy:u.mbarNext; mb.disabled=cur===4&&!r.any; }
   $('mbar').classList.toggle('show',reached>0||!!path);
-  syncExpr(); updateSums(); railLen();
+  syncExpr(); updateSums(); railLen(); saveDraft();
   mmPostMeta(r.total);
+}
+/* 작성 중인 신청서 — 이 브라우저에만, 14일 보관. 저장소가 막혀 있어도 페이지는 그대로 동작 */
+var DRAFT_KEY='mm-wiz-draft';
+function saveDraft(){ try{ if(!path&&!countSel()&&!Object.keys(vals).length){localStorage.removeItem(DRAFT_KEY);return;}
+  localStorage.setItem(DRAFT_KEY,JSON.stringify({v:1,t:Date.now(),sel:sel,vals:vals,path:path,reached:reached,agreed:agreed})); }catch(e){} }
+function loadDraft(){
+  try{ var d=JSON.parse(localStorage.getItem(DRAFT_KEY)||'null'); if(!d||d.v!==1||Date.now()-d.t>14*864e5) return false;
+    var s={}; Object.keys(d.sel||{}).forEach(function(k){ var sec=secById(k), v=d.sel[k]; if(!sec||!v) return;
+      if(typeof v==='string'){ if(findItem(k,v)) s[k]=v; }
+      else { var o={}; Object.keys(v).forEach(function(i){ if(findItem(k,i)) o[i]=v[i]; }); s[k]=o; } });
+    sel=s; vals=d.vals||{}; path=PATHS.some(function(p){return p.id===d.path;})?d.path:null;
+    agreed=!!d.agreed; reached=path?Math.max(0,Math.min(4,d.reached|0)):0; cur=reached;
+    return !!(path||Object.keys(vals).length);
+  }catch(e){ return false; }
 }
 function mbarAct(){ if(cur===4) copyForm(); else goNext(cur); }
 function copyForm(){
@@ -1525,7 +1613,46 @@ function toast(m){var el=$('toast');el.textContent=m;el.classList.add('show');cl
 
 /* ════════ 포트폴리오 (라이브와 같은 경로 규칙: thumb / view / 원본) ════════ */
 var imgs=[], lbIdx=0, portState='load';
+/* 진실원 = portfolio/data.json (포트폴리오 관리 탭이 갱신). Pages 정적 파일이라 GitHub API 시간당 60회 제한에 안 걸리고,
+   라이브가 못 보여주던 칸(캐릭터 일러스트 등)까지 나온다. 못 읽으면 예전 방식(API 루트 목록)으로. */
+var PORT=null, portCat=null;
+function portItem(cat,it){
+  var B='portfolio/'+cat+'/', stem=it.file.replace(/\.[^.]+$/,''), e=encodeURIComponent(stem);
+  return {src:B+encodeURIComponent(it.file),view:B+'view/'+e+'.webp',thumb:B+'thumb/'+e+'.webp',alts:['portfolio/thumb/'+e+'.webp'],
+          title:it.title||stem,title_en:it.title_en||'',cap:it.title||stem,tag:it.tag||''};
+}
 function loadPortfolio(){
+  fetch('portfolio/data.json?t='+Date.now())
+    .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+    .then(function(j){
+      var cats=(j.categories||[]).filter(function(c){return Array.isArray(j[c.id])&&j[c.id].some(function(it){return it&&it.file&&!it.hidden;});});
+      if(!cats.length) throw new Error('empty');
+      PORT={cats:cats,items:{}};
+      cats.forEach(function(c){PORT.items[c.id]=j[c.id].filter(function(it){return it&&it.file&&!it.hidden;}).map(function(it){return portItem(c.id,it);});});
+      portState='ok'; $('portMsg').hidden=true; $('portWrap').hidden=false;
+      renderPortTabs(); portTab(cats[0].id);
+    })
+    .catch(loadPortfolioLegacy);
+}
+function renderPortTabs(){
+  var t=$('portTabs'); if(!PORT){t.hidden=true;return;}
+  t.innerHTML=PORT.cats.map(function(c){
+    return '<button class="port-tab" role="tab" type="button" data-cat="'+c.id+'" aria-selected="'+(c.id===portCat)+'" onclick="portTab(\''+c.id+'\')">'+
+      '<span class="pt-nm">'+esc(c.name)+' <span class="pt-cnt">'+PORT.items[c.id].length+'</span></span>'+(c.sub?'<span class="pt-sub">'+esc(c.sub)+'</span>':'')+'</button>';
+  }).join('');
+  t.hidden=PORT.cats.length<2;
+}
+function portTab(id){
+  portCat=id; imgs=PORT.items[id]||[];
+  document.querySelectorAll('.port-tab').forEach(function(b){b.setAttribute('aria-selected',b.dataset.cat===id);});
+  renderRail();
+}
+function renderRail(){
+  $('portRail').innerHTML=imgs.map(function(im,i){return '<button class="port-th" type="button" onclick="pcShow('+i+')" aria-label="'+esc(im.cap)+'"><img loading="lazy" decoding="async" src="'+im.thumb+'" alt=""></button>';}).join('');
+  $('portRail').querySelectorAll('img').forEach(function(el,i){fallback(el,(imgs[i].alts||[]).concat([imgs[i].src]));});
+  $('portRail').scrollLeft=0; pcShow(0);
+}
+function loadPortfolioLegacy(){
   fetch('https://api.github.com/repos/'+GH.user+'/'+GH.repo+'/contents/'+GH.folder)
     .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
     .then(function(data){
@@ -1541,9 +1668,7 @@ function loadPortfolio(){
       }
       if(!imgs.length){portState='empty';set('portMsg',UI[lang].portEmpty);return;}
       portState='ok'; $('portMsg').hidden=true; $('portWrap').hidden=false;
-      $('portRail').innerHTML=imgs.map(function(im,i){return '<button class="port-th" type="button" onclick="pcShow('+i+')" aria-label="'+esc(im.cap)+'"><img loading="lazy" decoding="async" src="'+im.thumb+'" alt=""></button>';}).join('');
-      $('portRail').querySelectorAll('img').forEach(function(el,i){fallback(el,[imgs[i].src]);});
-      pcShow(0);
+      renderRail();
     })
     .catch(function(){portState='err';set('portMsg',UI[lang].portErr);});
 }
@@ -1553,7 +1678,8 @@ function pcShow(i){
   lbIdx=(i+imgs.length)%imgs.length; var im=imgs[lbIdx], el=$('portImg');
   el.classList.add('swap');
   setTimeout(function(){ fallback(el,[im.src]); el.src=im.view; el.alt=im.cap; el.onload=function(){el.classList.remove('swap');}; },RM?0:140);
-  set('portNm',im.cap); set('portIx',(lbIdx+1)+' / '+imgs.length); $('portFull').href=im.src;
+  var cap=(lang==='en'&&im.title_en)?im.title_en:im.cap;
+  $('portNm').innerHTML=esc(cap)+(im.tag?'<span class="tg">'+esc(im.tag)+'</span>':''); set('portIx',(lbIdx+1)+' / '+imgs.length); $('portFull').href=im.src;
   var ths=$('portRail').querySelectorAll('.port-th');
   ths.forEach(function(t,k){t.classList.toggle('on',k===lbIdx);});
   var t=ths[lbIdx], rail=$('portRail'); if(t) rail.scrollTo({left:t.offsetLeft-rail.clientWidth/2+t.offsetWidth/2,behavior:RM?'auto':'smooth'});
@@ -1588,8 +1714,14 @@ function applyData(j){
   var q=(location.search.match(/[?&]c=([A-D])/)||[])[1], saved=null;
   try{saved=localStorage.getItem('mm-wiz-c');}catch(e){}
   concept=q||saved||'A';
-  fetch('data/commission.json?t='+Date.now()).then(function(r){return r.ok?r.json():null;}).then(applyData).catch(function(){})
-    .then(function(){ setLang('ko'); setConcept(concept); loadPortfolio(); });
+  var get=function(u){return fetch(u+'?t='+Date.now()).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;});};
+  Promise.all([get('data/commission.json'),get('data/artmug_prices.json'),get('data/artmug_map.json')]).then(function(a){
+    applyData(a[0]);
+    amMerge((a[1]||AMP0).prices,(a[2]||AMM0).map);
+    var restored=loadDraft();
+    setLang('ko'); setConcept(concept); loadPortfolio();
+    if(restored) setTimeout(function(){toast(UI[lang].draft);},600);
+  });
 })();
 
 /* ════════ 아트머그 임베드: 자동 높이 · 메타 (라이브와 같은 메시지 규격) ════════ */

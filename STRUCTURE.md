@@ -13,7 +13,7 @@
 |------|------|
 | `index.html` | 메인 커미션 페이지 — **라이브 사용 중, 수정 금지** |
 | `artmug.html` | 아트머그 임베드용 공개 커미션 페이지 (`data/commission.json` 읽음, 차콜+앰버 네임카드 디자인 — 콜로소 배너 팔레트 기준. 구버전=`archive/artmug-pastel.html`) |
-| `artmug-wizard.html` | 아트머그 신청자 페이지 **단계형(서브웨이식) 시안 4종** 비교본 — 종류→디자인→옵션→안내 확인→복사. 라이브 `artmug.html` 과 같은 데이터·같은 복사 양식. `?c=A~D` 로 시안 고정. 갈래별 섹션은 파일 안 `PATHS`, 새 섹션은 모든 갈래에 자동 편입 |
+| `artmug-wizard.html` | 아트머그 신청자 페이지 **단계형(서브웨이식) 시안 4종** 비교본 — 종류→디자인→옵션→안내 확인→복사. 라이브 `artmug.html` 과 같은 데이터·같은 복사 양식. `?c=A~D` 로 시안 고정. 갈래별 섹션은 파일 안 `PATHS`; 갈래에 없는 섹션도 옵션 단계의 "다른 옵션도 보기"에 전부 나옴. 아트머그 상품 페이지에만 있는 0원 안내·옵션 세부문구(`AM_SEC`/`AM_ITEM`)도 표시하고, `data/artmug_prices.json` 문구가 바뀌거나 새로 생기면 원문 그대로 자동 표시. 포트폴리오는 `portfolio/data.json` 카테고리 탭(실패 시 GitHub API). 작성 중 신청서는 브라우저에 14일 임시 저장 |
 | `portfolio.html` | 공개 포트폴리오 사이트 (다크+골드, `portfolio/data.json` 동적 렌더) |
 | `home.html` | 홈/포털 페이지 |
 | `links.html` | 링크 모음 (링크트리 스타일) |
