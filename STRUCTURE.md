@@ -13,6 +13,7 @@
 |------|------|
 | `index.html` | 메인 커미션 페이지 — **라이브 사용 중, 수정 금지** |
 | `artmug.html` | 아트머그 임베드용 공개 커미션 페이지 (`data/commission.json` 읽음, 차콜+앰버 네임카드 디자인 — 콜로소 배너 팔레트 기준. 구버전=`archive/artmug-pastel.html`) |
+| `artmug-wizard.html` | 아트머그 신청자 페이지 **단계형(서브웨이식) 시안 4종** 비교본 — 종류→디자인→옵션→안내 확인→복사. 라이브 `artmug.html` 과 같은 데이터·같은 복사 양식. `?c=A~D` 로 시안 고정. 갈래별 섹션은 파일 안 `PATHS`, 새 섹션은 모든 갈래에 자동 편입 |
 | `portfolio.html` | 공개 포트폴리오 사이트 (다크+골드, `portfolio/data.json` 동적 렌더) |
 | `home.html` | 홈/포털 페이지 |
 | `links.html` | 링크 모음 (링크트리 스타일) |
