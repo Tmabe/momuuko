@@ -1,5 +1,5 @@
 {
-  "updated": "2026-10-03T15:52:43.245Z",
+  "updated": "2026-12-11T15:10:53.949Z",
   "hero": {
     "badgeKo": "✦ Live2D Illustrator · 모무꼬",
     "badgeEn": "✦ Live2D Illustrator · Momukko",
@@ -88,8 +88,8 @@
   ],
   "slots": [
     {
-      "ko": "10월",
-      "en": "October",
+      "ko": "12월",
+      "en": "december",
       "filled": [
         true,
         true,
@@ -97,19 +97,10 @@
       ]
     },
     {
-      "ko": "11월",
-      "en": "November",
+      "ko": "1월",
+      "en": "",
       "filled": [
-        false,
-        false,
-        false
-      ]
-    },
-    {
-      "ko": "12월",
-      "en": "december",
-      "filled": [
-        false,
+        true,
         false,
         false
       ]
