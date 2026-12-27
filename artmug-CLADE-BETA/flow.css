@@ -1,0 +1,41 @@
+html{scroll-behavior:auto;scroll-padding:20px 0 110px}
+body{word-break:keep-all;overflow-wrap:anywhere}
+#mbar{display:none!important}
+#routeHint,#draftHint,#handoff{font-weight:500;line-height:1.65;font-size:13px;color:var(--ink2)}
+#routeHint{padding:0 2px 16px}
+#draftHint{margin:5px 0 16px}
+#handoff{padding:14px 18px}
+#btnCopy:disabled{opacity:.45;cursor:default}
+#pickedWork{background:#f5f1fc;padding:12px 16px;color:#523183;border-radius:10px;font-size:14px;font-weight:700}
+#pickedWork button{float:right;border:0;background:none;cursor:pointer;color:inherit;font:inherit}
+#kindBar button,.refbtn{border-radius:9px;font-size:14px;font-weight:700;min-height:42px}
+#kindBar button[aria-pressed=true],.refbtn{background:#292336;color:white}
+#betaBill{padding:12px 14px;background:#f7f6fa;border-radius:9px;color:#392f4c}
+#estimate:not([hidden]){position:fixed;z-index:320;bottom:12px;left:50%;transform:translateX(-50%);width:min(94%,780px);display:flex;gap:10px;align-items:center;justify-content:space-between;background:#211e2b;color:white;padding:12px 20px;border-radius:15px;box-shadow:0 5px 28px #1112}
+#estimate small{font-size:12px;color:#dbd7e9;line-height:1.5}
+#estimate strong{font-size:20px;margin-left:10px;font-variant-numeric:tabular-nums}
+#split{display:block}
+#nextStep{flex:none;border:none;color:#231934;background:#e2d4ff;padding:13px 18px;cursor:pointer;font:inherit;font-weight:800;border-radius:9px}
+#application .preview-card{order:0}
+#formGroups .opt-card,#formGroups .pill{cursor:pointer}
+#l-email{font-size:13px;color:var(--ink2);font-weight:500}
+#price .card{scroll-margin:12px}
+@media(max-width:700px){
+ #estimate:not([hidden]){bottom:6px;padding:10px 12px;gap:5px}
+ #estimate strong{font-size:17px;margin-left:6px}
+ #estimate small{font-size:11px}
+ #nextStep{font-size:13px;padding:13px 10px}
+ #kindBar{display:grid;grid-template-columns:1fr 1fr}
+ #routeHint{padding:0 14px 16px}
+ .ta,.inp{font-size:16px}
+ #application .preview-card{margin-top:14px}
+ .lang-toggle{position:absolute}
+}
+
+#estimate:not([hidden])~.toast,body:has(#estimate:not([hidden])) .toast{bottom:112px;width:max-content;max-width:88%;text-align:center}
+#pickedWork:not([hidden]){display:flex;align-items:center;gap:12px}
+#pickedWork button{flex:none;margin-left:auto;min-height:40px}
+#pickedWork img{width:46px;height:54px;object-fit:cover;object-position:center 16%;border-radius:7px}
+#betaBill:empty{display:none}
+#price .opt-card .sub{width:fit-content}
+#price .opt-card:focus-visible,#price .pill:focus-visible{outline:3px solid #794bb9;outline-offset:2px}
