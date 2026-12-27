@@ -10,7 +10,9 @@ function seen(){
 }
 async function openDialog(d){
  if(d.open)return;
- const v=await seen(),h=Math.max(380,v.height);
+ const v=await seen();
+ if(window!==parent){v.top+=12;v.height-=innerWidth<681?86:48}
+ const h=Math.max(260,v.height);
  if(d.open||!d.isConnected)return;
  d.style.setProperty('--seen',h+'px');
  Object.assign(d.style,{position:'fixed',margin:'0 auto',bottom:'auto',top:(v.top+12)+'px'});
@@ -70,7 +72,7 @@ async function betaCopy(){
  catch{
   const area=document.createElement('textarea');area.value=r.text;area.readOnly=true;
   const d=document.createElement('dialog');d.style.cssText='width:min(92vw,560px);margin:auto;padding:18px;border-radius:12px';
-  area.style.cssText='display:block;width:100%;height:40vh;margin:12px 0';
+  area.style.cssText='display:block;width:100%;height:clamp(110px,calc(var(--seen, 500px) - 210px),320px);font-size:16px;margin:12px 0';
   d.append(lang==='ko'?'선택한 내용을 직접 복사해 주세요.':'Please copy the selected text.',area);
   const b=document.createElement('button');b.textContent=lang==='ko'?'닫기':'Close';b.onclick=()=>d.close();d.append(b);document.body.append(d);d.onclose=()=>d.remove();openDialog(d).then(()=>{area.focus({preventScroll:true});area.select()})
  }
@@ -84,6 +86,11 @@ function inView(id){
  return r.top<innerHeight&&r.bottom>0;
 }
 function jumpTo(id){
+ if(location.search==='?framing')return;
+ if(window!==parent && window.frameElement){
+  const target=id==='stepHead'?byId('stepHead').parentElement:byId(id);
+  window.scrollTo({top:Math.max(0,target.getBoundingClientRect().top+scrollY-16),behavior:'instant'});return
+ }
  const e=id==='stepHead'?byId('stepHead').parentElement:byId(id);
  if(window!==parent){parent.postMessage({src:'momuuko-artmug',scrollToY:Math.max(0,e.getBoundingClientRect().top+scrollY)},'*');return}
  window.scrollTo({top:Math.max(0,e.getBoundingClientRect().top+scrollY-16),behavior:'instant'});
@@ -187,6 +194,7 @@ function updateQuestions(t){
  byId('confirmAnswer').textContent=ids.every(id=>id===active||confirmed.has(id))?t('확인하고 견적 보기','Confirm and review'):t('확인','Confirm');
 }
 function saveDraft(){
+ if(location.search==='?framing')return true;
  const values=Object.fromEntries(fields().map(k=>[k,byId(k)?.value||'']));
  try{
   if(!stage&&!countSel()&&!Object.values(values).some(Boolean)&&!chosenWork&&!removedRef)sessionStorage.removeItem(draftKey);
@@ -406,6 +414,11 @@ function setupFive(){
  while(head.nextElementSibling)body.append(head.nextElementSibling);
  body.append(byId('summaryLine'),app);
  card.append(body);
+ for(const [id,arrow] of [['backStage','←'],['advance','→']]){
+  const btn=document.createElement('button');btn.type='button';btn.id='quick-'+id;btn.className='quickNav';btn.textContent=arrow;
+  btn.onclick=()=>byId(id).click();
+  if(id==='advance')controls.append(btn);else controls.prepend(btn);
+ }
  const foot=document.createElement('div');foot.id='nextBar';
  foot.append(byId('backStage'),subtotal,byId('advance'));card.append(foot);
  const questions=app.firstElementChild;
@@ -435,8 +448,11 @@ function addCategoryArt(btn,id){
   const work=works.find(w=>w.cap===names[id]);
   if(!work||!btn.isConnected)return;
   const img=document.createElement('img');
-  img.alt='';img.className='categoryArt';img.draggable=false;
-  img.onerror=()=>img.remove();img.src=work.thumb;btn.prepend(img);
+  img.alt='';img.draggable=false;
+  const wrap=document.createElement('div');wrap.className='categoryArt';wrap.style.overflow='hidden';
+  img.style.cssText='width:100%;height:100%;display:block;object-fit:cover;object-position:inherit';
+  cladeFrames.bind(img,'type:'+id);wrap.append(img);
+  img.onerror=()=>wrap.remove();img.src=work.view;btn.prepend(wrap);
  });
 }
 // Expand a decorative copy so the choice grid keeps its layout until the handoff.
@@ -444,7 +460,7 @@ function openCategory(btn,id,sure){
  const body=byId('stepBody'),frame=body.parentNode;
  if(frame.querySelector('.categoryFlight'))return;
  const rect=btn.getBoundingClientRect(),area=body.getBoundingClientRect();
- const art=btn.querySelector('.categoryArt');
+ const art=btn.querySelector('.categoryArt img');
  if(kind!==id&&countSel()&&!sure){
   ask(lang==='ko'?'작업 종류를 바꾸면 고른 옵션이 초기화돼요. 작성한 글은 그대로 남아요.':'Changing the service clears your options. Your notes stay.',lang==='ko'?'바꾸기':'Change').then(ok=>{if(ok)openCategory(btn,id,true)});
   return;
@@ -683,6 +699,11 @@ function paintFive(result,t,set){
   }
  }
  byId('advance').disabled=!validChoice();
+ for(const id of ['backStage','advance']){
+  const btn=byId('quick-'+id),source=byId(id);
+  btn.hidden=source.hidden;btn.disabled=source.disabled;
+  btn.setAttribute('aria-label',source.textContent);
+ }
  if(page==='expression'){
   const group=byId('formGroups').querySelector('.pills');
   if(group)group.querySelectorAll('.pill').forEach(pill=>{

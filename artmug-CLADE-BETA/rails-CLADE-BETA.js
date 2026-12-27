@@ -1,7 +1,7 @@
 // CLADE-BETA 포트폴리오: 표지 없이 큰 그림 두 장이 딱 맞게 보이고, 몇 초마다 한 장씩 넘어간다.
 function mountRails(){
  const root=byId('railZone'),viewer=byId('viewer'),rows=[];
- const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const reduced=location.search==='?framing'||matchMedia('(prefers-reduced-motion:reduce)').matches;
  const choose=(ko,en)=>lang==='ko'?ko:en;
  const name=w=>lang==='en'&&w.title_en?w.title_en:w.title||w.cap;
  let modal=null,index=0;const titles=[];
@@ -36,7 +36,7 @@ function mountRails(){
  setInterval(()=>{
   const now=performance.now();
   if(viewer.open||document.hidden)return;
-  for(const o of rows)if(o.visible&&!o.pause&&!o.drag&&!o.hover&&now>o.wait)slide(o,o.dir,900);
+  for(const o of rows)if(o.visible&&!o.pause&&!o.drag&&now>o.wait)slide(o,o.dir,900);
  },200);
  function move(delta){
   index=(index+delta+modal.items.length)%modal.items.length;
@@ -78,7 +78,7 @@ function mountRails(){
    items.forEach((w,i)=>{
     const btn=document.createElement('button'),img=new Image();
     btn.type='button';btn.className='tile';img.loading='lazy';img.dataset.original=w.src;img.src=w.view;img.alt=name(w);
-    btn.append(img);btn.onclick=()=>{modal=o;index=i;move(0);openDialog(viewer)};q('.track').append(btn);
+    cladeFrames.bind(img,'rail:'+style+':'+w.cap);btn.append(img);btn.onclick=()=>{modal=o;index=i;move(0);openDialog(viewer)};q('.track').append(btn);
    });
    titles.push(()=>{q('.showBar b').textContent=choose(ko,en);q('.showBar span').textContent=choose(sub+' · '+items.length+'점',detail+' · '+items.length)});
    continue;
@@ -99,7 +99,7 @@ function mountRails(){
    btn.type='button';btn.className='tile';btn.tabIndex=j<items.length?0:-1;
    const img=new Image();img.loading='lazy';img.draggable=false;img.dataset.original=w.src;img.alt=name(w);
    if(focus[w.localId])img.style.objectPosition=focus[w.localId];
-   img.src=w.view;btn.append(img);
+   img.src=w.view;cladeFrames.bind(img,'rail:'+style+':'+w.cap);btn.append(img);
    btn.onclick=()=>{if(o.moved)return;modal=o;index=items.indexOf(w);move(0);openDialog(viewer)};
    btn.onfocus=()=>{if(btn.matches(':focus-visible')){lane.scrollLeft=0;glide(o,Math.floor(j/o.lines)*o.step,1)}};
    o.track.append(btn);

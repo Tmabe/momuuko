@@ -44,7 +44,7 @@ const sampleLibrary=(()=>{
   hide();owner=pin?null:anchor;
   const id=token;
   let blob;
-  try{blob=await store('get',key)}catch{return}
+  try{blob=await store('get',key)}catch{blob=undefined}
   if(id!==token||!anchor.isConnected||blob===false)return;
   const spec=!blob&&defaults.get(key);
   if(!blob&&!spec)return;
@@ -83,12 +83,13 @@ const sampleLibrary=(()=>{
  }
  const modePrefix='mm.beta.sampleMode.';
  function modeFor(key){
-  const value=localStorage.getItem(modePrefix+key);
+  if(window.frameOption===key)return 'thumb';
+  let value;try{value=localStorage.getItem(modePrefix+key)}catch{}
   if(['off','thumb','button'].includes(value))return value;
   return ['add','newfit','etc','expr'].includes(JSON.parse(key)[0])?'thumb':'button';
  }
  async function thumbnail(btn,key){
-  const blob=await store('get',key).catch(()=>false);
+  const blob=await store('get',key).catch(()=>undefined);
   if(!btn.isConnected||blob===false||(!blob&&!defaults.has(key)))return;
   let item;
   if(!blob)item=betaArt.render(defaults.get(key),true);
@@ -102,6 +103,7 @@ const sampleLibrary=(()=>{
   item.onerror=()=>{release();btn.classList.remove('hasMedia');btn.parentElement?.classList.remove('withThumb');item.remove()};
   item.src=url;
   }
+  cladeFrames.sample(item,key);
   if(btn.parentElement.querySelector('.pill')){
    item.classList.add('expressionArt');btn.before(item);
   }else btn.prepend(item);
@@ -177,7 +179,7 @@ const sampleLibrary=(()=>{
  async function refresh(){
   try{
    const works=await betaCatalog.load().catch(()=>[]);
-   const keys=await store('getAllKeys');
+   const keys=await store('getAllKeys').catch(()=>[]);
    lookup.clear();defaults.clear();keys.forEach(k=>lookup.add(k));
    for(const [key,spec] of betaArt.samples(works)){
     defaults.set(key,spec);

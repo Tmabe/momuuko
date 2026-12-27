@@ -66,3 +66,33 @@
  #price #nextBar #guidedSubtotal strong{font-size:17px}
 }
 @media(max-width:365px){#price.guided>.card{height:1070px}}
+/* framing v1 */
+#price #stepBar .quickNav{pointer-events:auto;display:grid;place-items:center;width:46px;min-width:46px;min-height:42px;padding:0;border:0;border-radius:11px;color:white;background:#493b61;cursor:pointer;font:700 27px/1 sans-serif}
+#price #stepBar #quick-advance{background:#e3d3ff;color:#33204b}
+#price #stepBar .quickNav:disabled{opacity:.38;cursor:default}
+#price #stepBar .quickNav[hidden]{display:none}
+#price #stepBar:has(#quick-backStage:not([hidden])):has(#quick-advance[hidden]){padding-right:62px}
+#price #stepBar #progressDots strong{white-space:nowrap}
+#price #fiveChoices .categoryArt img{max-width:none}
+@media(max-width:680px){
+ #price.guided:is([data-stage="0"],[data-stage="1"]) #fiveChoices{flex:0 0 auto;grid-auto-rows:minmax(146px,auto);gap:10px}
+ #price.guided[data-stage="1"] #fiveChoices{grid-template-columns:1fr;grid-auto-rows:minmax(142px,auto)}
+ #price.guided[data-stage="1"] #fiveChoices button[data-choice]{min-height:0;padding:14px 32px 14px 14px;gap:5px}
+ #price.guided[data-stage="1"] #fiveChoices .exampleCell button[data-choice]{padding-bottom:50px}
+ #price.guided[data-stage="1"] #fiveChoices .exampleCell.withThumb button[data-choice]{padding:14px 41% 14px 14px}
+ #price.guided[data-stage="1"] #fiveChoices .exampleCell.withThumb .seeExample.hasMedia{width:34%;height:calc(100% - 20px)}
+ #price.guided[data-stage="1"] #fiveChoices button[data-choice]:after{top:16px}
+ #price.guided[data-stage="0"] #fiveChoices .categoryArt{object-position:50% 31%}
+ #price.guided #stepBar{padding:8px 10px 12px}
+ #price.guided #stepBar #progressDots strong{font-size:14px}
+ #price.guided #stepHead{position:relative}
+ #price.guided #stepBody :is(textarea,input){font-size:16px}
+ #price.guided #nextBar button{white-space:normal;line-height:1.35}
+ #price.guided #nextBar{padding-inline:10px 26px}
+ #price.guided #nextBar #advance{max-width:40%;padding-inline:8px}
+ #price.guided #nextBar #guidedSubtotal strong{white-space:nowrap;font-size:16px}
+ #price.guided[data-page="review"] #stepTitle{font-size:20px;text-wrap:balance;word-break:keep-all}
+ #price.guided:is([data-stage="0"],[data-stage="1"]) #stepBody{flex:0 0 auto}
+ #price.guided:has(#stepBody):is([data-stage="0"],[data-stage="1"])>.card{height:auto;min-height:700px}
+ #price.guided[data-stage="1"] #nextBar{margin-top:auto}
+}

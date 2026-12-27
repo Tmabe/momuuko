@@ -27,7 +27,7 @@ const betaArt=(()=>{
    addSheet(aliases[old.cap]||old.cap,old);
   for(const name of Object.keys(unifiedSheets))addSheet(name);
   const all=[
-   ['sheet','Live2D 모델','Live2D models','캐릭터 시트 · 전신과 표정','Character sheets · Expressions',models,'문문'],
+   ['sheet','Live2D 모델','Live2D models','캐릭터 시트 · 전신과 표정','Character sheets · Expressions',models,'달자기'],
    ['design','삼면도','Turnarounds','정면 · 측면 · 뒷면','Front · Side · Back',[...existing.filter(w=>w.folder==='design')],'엠쓔'],
    ['paint','일러스트','Illustrations','축전 · 개인작','Debut art · Personal work',[...existing.filter(w=>w.folder==='character')],'해잉피']
   ];
