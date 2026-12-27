@@ -57,7 +57,7 @@ function mountRails(){
   if(viewer.open){if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move(-1)}
  });
  // 가로 그림은 얼굴이 보이는 쪽으로 맞춘다.
- const focus={};
+ const focus={'차몽차':'24% 50%','문서희_월페이퍼':'78% 50%'};
  const observer=new IntersectionObserver(entries=>{
   for(const e of entries){
    const o=rows.find(r=>r.el===e.target);
@@ -99,7 +99,7 @@ function mountRails(){
    btn.type='button';btn.className='tile';btn.tabIndex=j<items.length?0:-1;
    const img=new Image();img.loading='lazy';img.draggable=false;img.dataset.original=w.src;img.alt=name(w);
    if(focus[w.localId])img.style.objectPosition=focus[w.localId];
-   img.src=w.view;cladeFrames.bind(img,'rail:'+style+':'+w.cap);btn.append(img);
+   img.src=w.thumb||w.view;cladeFrames.bind(img,'rail:'+style+':'+w.cap);btn.append(img);
    btn.onclick=()=>{if(o.moved)return;modal=o;index=items.indexOf(w);move(0);openDialog(viewer)};
    btn.onfocus=()=>{if(btn.matches(':focus-visible')){lane.scrollLeft=0;glide(o,Math.floor(j/o.lines)*o.step,1)}};
    o.track.append(btn);
@@ -116,7 +116,7 @@ function mountRails(){
  }
  window.translateRails=()=>{
   rows.forEach(o=>o.translate());titles.forEach(f=>f());byId('railHint').textContent=choose('작품을 누르면 크게 볼 수 있어요. 옆으로 밀어서 넘겨 보세요.','Tap a work to enlarge it. Drag sideways to browse.');
-  viewer.querySelector('.shut').textContent=choose('닫기','Close');byId('portFull').textContent=choose('원본 ↗','Original ↗');
+  viewer.querySelector('.shut').textContent=choose('닫기','Close');byId('portFull').textContent=choose('크게 보기 ↗','Full view ↗');
  };
  translateRails();
  addEventListener('resize',()=>rows.forEach(size));

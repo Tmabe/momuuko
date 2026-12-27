@@ -3,36 +3,15 @@ const betaArt=(()=>{
  function excluded(){
   try{return new Set(JSON.parse(localStorage.getItem(key)||'[]'))}catch{return new Set()}
  }
- const names={};
- function work(id,folder){
-  const original=localArt[id],path=localArt[id+'-preview']||original;
-  const title=names[id]||id+(folder==='design'?' 삼면도':'');
-  return {folder,file:original.split('/').pop(),title,cap:title,src:original,view:path,thumb:path,localId:id};
- }
- function groups(works,review=false){
-  const hidden=excluded();
-  const existing=works.filter(w=>!w.localId);
-  const added=(folder,ids)=>ids.map(id=>work(id,folder));
-  const aliases={};
-  const models=[],seen=new Set();
-  function addSheet(name,old){
-   if(seen.has(name))return;
-   seen.add(name);
-   const sheet=unifiedSheets[name];
-   if(!sheet){if(old)models.push(old);return}
-   models.push({...sheet,folder:'live2d',file:name+'.png',title:name,cap:name,localId:'sheet/'+name,
-    reviewKey:old?.view||sheet.view,unified:true,isNew:!old});
-  }
-  for(const old of [...existing.filter(w=>w.folder==='live2d')])
-   addSheet(aliases[old.cap]||old.cap,old);
-  for(const name of Object.keys(unifiedSheets))addSheet(name);
-  const all=[
-   ['sheet','Live2D 모델','Live2D models','캐릭터 시트 · 전신과 표정','Character sheets · Expressions',models,'달자기'],
-   ['design','삼면도','Turnarounds','정면 · 측면 · 뒷면','Front · Side · Back',[...existing.filter(w=>w.folder==='design')],'엠쓔'],
-   ['paint','일러스트','Illustrations','축전 · 개인작','Debut art · Personal work',[...existing.filter(w=>w.folder==='character')],'해잉피']
+ function groups(works){
+  const old=works.filter(w=>!w.localId);
+  const models=[...approvedGallery.live2d];
+  models.splice(3,0,...old.filter(w=>w.folder==='live2d'&&w.cap==='백곰형'));
+  return [
+   ['Live2D 모델','Live2D models','캐릭터 시트 · 전신과 표정','Character sheets · Expressions','sheet',models,'문문'],
+   ['삼면도','Turnarounds','정면 · 측면 · 뒷면','Front · Side · Back','design',[...old.filter(w=>w.folder==='design'),...approvedGallery.design],'엠쓔'],
+   ['일러스트','Illustrations','축전 · 개인작','Debut art · Personal work','paint',[...old.filter(w=>w.folder==='character'),...approvedGallery.character],'해잉피']
   ];
-  for(const folder of new Set(existing.map(w=>w.folder)))if(!['live2d','design','character'].includes(folder))all.push(['paint',folder,folder,'작품 모음','Works',existing.filter(w=>w.folder===folder),'']);
-  return all.map(([type,ko,en,sub,detail,list,first])=>[ko,en,sub,detail,type,review?list:list.filter(w=>w.cap!=='유피'),first]);
  }
  function samples(works){
   const result=new Map();
