@@ -1,0 +1,99 @@
+#price [hidden]{display:none!important}
+#chooseMode,#summaryLine,#stepBar{display:flex;align-items:center;gap:12px;justify-content:space-between}
+#chooseMode{flex-wrap:wrap;margin:16px 0;scroll-margin-top:16px}
+#chooseMode>div{display:flex;gap:3px;padding:4px;border-radius:12px;background:#f0edf5}
+#price :is(#chooseMode,#summaryLine,#stepBar) button{font:inherit;font-size:14px;font-weight:700;cursor:pointer;border:0;border-radius:9px;padding:11px 16px;color:#625977;background:transparent;white-space:nowrap}
+#price #chooseMode button[aria-pressed=true]{background:white;color:#5c3395;box-shadow:0 2px 5px #37255a18}
+#modeHint,#stepHelp,#summaryItems{font-size:13px;line-height:1.65;color:#635d72}
+#stepHead{margin:15px 0}
+#stepTitle{font-size:19px;letter-spacing:-.045em}
+#stepHelp{margin:4px 0 0}
+#progressDots{display:flex;gap:5px;margin:0 0 16px}
+#progressDots i{height:4px;flex:1;border-radius:3px;background:#eae6f0}
+#progressDots .filled{background:#7751af}
+#price.guided #betaBill{display:none}
+#price.guided .fgroup:not([hidden]){margin:16px 0 0}
+#price.guided .fgroup.merged{border:0;padding:0}
+#price.guided .card{overflow:visible}
+#stepBar{position:sticky;z-index:50;bottom:8px;margin-top:20px;padding:12px;background:#252031;color:white;border-radius:14px;box-shadow:0 5px 16px #1913261a}
+#stepBar small,#stepBar strong{display:block}
+#stepBar small{font-size:12px;color:#e3d9f5;line-height:1.5}
+#stepBar strong{font-size:18px}
+#price #stepBar #advance{background:#e5d6ff;color:#24173a}
+#price #stepBar #backStage{color:white}
+#price #stepBar #advance:disabled{opacity:.5;cursor:default}
+#summaryLine{background:#f4f0fa;color:#38284f;padding:18px 22px;border:1px solid #e4daef;border-radius:14px;margin:16px 0}
+#summaryItems{white-space:pre-line;margin:5px 0 0}
+#summaryAlert:not(:empty){margin:10px 0 0;color:#973d1c;font-weight:700;font-size:14px}
+#price #summaryLine #editEstimate{background:white;color:#5c3395}
+#price .qc-btn{min-width:38px;min-height:38px}
+#price .qc-btn:disabled{opacity:.4;cursor:default}
+#price .qc-num{flex-shrink:0}
+#price .fgroup-tag{white-space:nowrap}
+#price .pill{min-height:40px}
+body:has(#price.guided) .toast{bottom:118px}
+@media(max-width:680px){
+ #chooseMode{gap:6px}
+ #chooseMode>div{width:100%}
+ #chooseMode button{flex:1}
+ #modeHint{font-size:12px}
+ #summaryLine{padding:14px;margin:14px;align-items:flex-start}
+ #price :is(#summaryLine,#stepBar) button{font-size:13px;padding:12px 10px}
+ #stepBar{gap:6px;padding:10px;margin-inline:-5px}
+ #stepBar strong{font-size:16px}
+ #stepBar small{font-size:11px}
+ #summaryTitle{font-size:15px}
+}
+#budgetPanel{padding:12px 15px;border-radius:12px;background:#f6f4fa;color:#443556;margin:12px 0 16px}
+#budgetPanel label,#budgetPanel label>span+span{display:flex;align-items:center;gap:6px;justify-content:space-between;font-size:13px;font-weight:700;flex-wrap:wrap}
+#budgetInput{width:95px;padding:8px 10px;text-align:right;font:inherit;font-size:16px;background:#fff;color:#302742;border:1px solid #d8cde7;border-radius:8px}
+#costGuide:not(:empty),.costNote:not(:empty),#costNotes:not(:empty){margin:7px 0 0;color:#625873;font-size:12.5px;font-weight:500;line-height:1.6;white-space:pre-line}
+#price .qty-item>div:first-child{min-width:0}
+#price .qty-ctrl{align-self:center}
+#price .opt-card .costNote{grid-column:1/-1;flex-basis:100%;width:100%;text-align:left}
+.budgetInfo{font-size:13px;font-weight:700;line-height:1.55;color:#c7f6d7}
+.budgetInfo.over{color:#ffb89a}
+#budgetEnd{color:#24664c}
+#budgetEnd.over{color:#a53919}
+#price #costNotes{border-top:1px solid #ded6ec;padding-top:8px}
+#costGuide:empty,.budgetInfo:empty{display:none}
+@media(max-width:680px){#price .opt-card:has(.costNote){flex-wrap:wrap}#budgetPanel{padding:10px}#price .qty-item:has(.costNote){display:grid;grid-template-columns:1fr auto}#price .qty-item:has(.costNote) .costNote{font-size:12px}#stepBar{align-items:center}#budgetStep,#budgetQuick{font-size:11px}}
+@media(max-width:680px){#price .opt-card .costNote{order:5}#summaryLine:has(#costNotes:not(:empty)){display:block;position:relative}#summaryLine:has(#costNotes:not(:empty)) #editEstimate{position:absolute;top:8px;right:10px}#summaryLine:has(#costNotes:not(:empty)) #summaryItems{margin-top:15px}}
+#price #progressDots{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:2px 0 24px}
+#price #progressDots button{font:inherit;font-weight:650;font-size:13px;line-height:1.4;border:none;border-top:4px solid #e9e6ed;border-radius:3px 3px 0 0;color:#726b7b;background:transparent;cursor:pointer;padding:9px 0 0;text-align:left}
+#price #progressDots button:disabled{cursor:default;opacity:1}
+#price #progressDots .past{border-color:#b69bd9;color:#68458c}
+#price #progressDots [aria-current]{border-color:#7040a0;color:#602e92;font-weight:850}
+#price #stepHead{margin-top:0}
+#price #stepTitle{font-size:24px;letter-spacing:-.04em}
+#price #fiveChoices{display:grid;gap:10px;margin-top:16px}
+#price #fiveChoices button{font:inherit;text-align:left;background:white;border:1px solid #ded9e7;border-radius:14px;padding:20px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;color:#282233}
+#price #fiveChoices button:hover,#price #fiveChoices button:focus-visible{background:#faf8ff;border-color:#b694d9}
+#price #fiveChoices button[aria-pressed=true]{background:#f6f1ff;box-shadow:inset 0 0 0 1px #7945ac;border-color:#7945ac}
+#fiveChoices b{font-size:18px;display:block}
+#fiveChoices small:not(:empty){font-size:13px;color:#625a72;display:block;margin-top:5px;line-height:1.6}
+#fiveChoices button>span+span{color:#623597;font-weight:800;font-size:17px;white-space:nowrap}
+#price[data-stage="0"] #fiveChoices button>span+span{font-size:23px}
+#price[data-stage="0"] #chooseMode{margin:14px 0 0}
+#price #stepBar{margin:14px auto;max-width:940px}
+#price.guided #application{display:block;margin:0}
+#price.guided .preview-card{position:static;margin-top:12px}
+#price.guided .preview-body{max-height:none;overflow-wrap:anywhere}
+#price #editAnswers,#price #finishBack{color:#694193;background:white;border:1px solid #dad4e3;border-radius:9px;font:inherit;font-size:14px;padding:10px 14px;cursor:pointer;margin:10px 16px}
+#price #finishBack{margin-bottom:0}
+#price[data-stage="4"] #summaryLine{margin-top:10px}
+#price.guided .fgroup.merged{margin:0}
+#price #modeHint:empty{display:none}
+@media(max-width:680px){
+ #price #progressDots button{font-size:11px;text-align:center}
+ #price #stepTitle{font-size:21px}
+ #price #fiveChoices button{padding:15px 14px;gap:10px}
+ #price #fiveChoices b{font-size:16px}
+ #price #fiveChoices button>span+span{font-size:14px}
+ #price #stepBar{margin:12px 8px}
+ #price #stepHead{scroll-margin-top:12px}
+ #price #stepHelp{font-size:13px}
+ #price #progressDots{gap:3px;margin-bottom:18px}
+ #price #stepBar #advance{padding:11px 9px}
+}
+#price[data-stage="0"] #pickedWork{margin-top:14px} #price #stepBar #advance:disabled{opacity:.76}
