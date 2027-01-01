@@ -38,6 +38,16 @@
 |------|------|
 | `dashboard.html` | `d_i75…`의 배포(baked) 산출본 — 자동 생성되므로 직접 수정 X |
 
+## 🧪 아트머그 시안 (라이브 아님)
+
+| 경로 | 용도 |
+|------|------|
+| `artmug-beta.html` | 칸별 포트폴리오 전시 비교판 |
+| `artmug-concepts.html`, `artmug-stage.html` | 디자인 시안 |
+| `artmug-v2.html` | 라이브 기능에 스테이지 디자인을 입힌 판 |
+| `artmug-new/` | 별도 주소 베타 신청서 |
+| `artmug-CLADE-BETA/` | 별도 주소 베타 신청서 (가장 최근 작업) |
+
 ## 📁 데이터 / 기타
 
 | 항목 | 용도 |
@@ -46,6 +56,7 @@
 | `portfolio/` | `data.json` + 포트폴리오 이미지 |
 | `manifest.json`, `sw.js`, `service-worker.js`, `icons/` | PWA 관련 |
 | `build_studio.py` | 스튜디오 빌드 스크립트 |
+| `AGENTS.md`, `CLAUDE.md`, `collab/` | AI 공동 작업 규칙과 작업별 기록 |
 | `*.png` (감라빛/난지/달자기/백곰형/엠쓔/유피) | 작업 이미지 |
 
 ## 🗄 archive/ — 미사용·구버전 (2026-06-12 이동)
