@@ -56,7 +56,7 @@
 | `portfolio/` | `data.json` + 포트폴리오 이미지 |
 | `manifest.json`, `sw.js`, `service-worker.js`, `icons/` | PWA 관련 |
 | `build_studio.py` | 스튜디오 빌드 스크립트 |
-| `AGENTS.md`, `CLAUDE.md`, `collab/` | AI 공동 작업 규칙과 작업별 기록 |
+| `AGENTS.md`, `CLAUDE.md`, `BOARD.md`, `collab/` | AI 공동 작업 규칙, 공용 칠판, 작업별 기록 |
 | `*.png` (감라빛/난지/달자기/백곰형/엠쓔/유피) | 작업 이미지 |
 
 ## 🗄 archive/ — 미사용·구버전 (2026-06-12 이동)
