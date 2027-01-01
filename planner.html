@@ -256,7 +256,7 @@ body{display:flex;flex-direction:column;}
   <span class="hint">칩을 날짜로 드래그 · 칩 클릭=완료 · ✕=삭제</span>
   <button class="topbtn" id="btnOrder">🧾 주문 확정</button>
   <button class="topbtn ai" id="btnAi">🤖 AI 추출</button>
-  <button class="topbtn" id="btnSync">☁ 동기화</button>
+  <button class="topbtn" id="btnSync" style="display:none">☁ 동기화</button>
   <button class="topbtn" id="btnSettings" title="설정">⚙</button>
 </div>
 
@@ -1181,6 +1181,9 @@ document.getElementById('stageGen').addEventListener('click',function(){
 
 /* ════════ F. GitHub 동기화 ════════ */
 var SYNC_PATH='data/planner.json';
+/* 저장소가 공개라서 신청자 이름과 일정을 GitHub에 올리지 않는다. 비공개 저장이 생길 때까지 다시 켜지 말 것.
+   data/planner.json 은 비어 있으므로 복원도 함께 막는다(현재 기록을 빈 값으로 덮지 않게). */
+var PUBLIC_UPLOAD=false;
 function syncStatus(cls,msg){ var el=document.getElementById('syncStatus'); el.className='mstatus show '+cls; el.textContent=msg; }
 document.getElementById('btnSync').addEventListener('click',function(){
   document.getElementById('syncStatus').className='mstatus';
@@ -1196,6 +1199,7 @@ async function ghGetFile(g){
   return res.json();
 }
 document.getElementById('syncBackup').addEventListener('click',async function(){
+  if(!PUBLIC_UPLOAD){ syncStatus('err','🔒 공개 저장소라 백업을 껐어요'); return; }
   var g=ghCfg();
   if(!g.token){ toast('⚙️ 설정에서 GitHub 토큰을 먼저 입력해주세요'); closeModal('syncModal'); document.getElementById('btnSettings').click(); return; }
   syncStatus('load','⬆ 업로드 중...');
@@ -1215,6 +1219,7 @@ document.getElementById('syncBackup').addEventListener('click',async function(){
   }catch(e){ syncStatus('err','❌ 실패: '+e.message); }
 });
 document.getElementById('syncRestore').addEventListener('click',async function(){
+  if(!PUBLIC_UPLOAD){ syncStatus('err','🔒 공개 저장소라 복원을 껐어요'); return; }
   var g=ghCfg();
   if(!g.token){ toast('⚙️ 설정에서 GitHub 토큰을 먼저 입력해주세요'); return; }
   if(!confirm('저장소의 백업으로 현재 플래너 데이터를 덮어씁니다. 계속할까요?')) return;

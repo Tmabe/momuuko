@@ -402,7 +402,6 @@ body{background:var(--bg);color:var(--text);font-family:'Noto Sans KR',sans-seri
       </select>
       <input class="tb-search" id="searchInput" placeholder="🔍 이름, 작품 검색..." oninput="renderCards()">
       <button class="tb-btn" onclick="exportCSV()" style="border-color:var(--green);color:var(--green)">📊 CSV</button>
-      <button class="tb-btn" onclick="deployToGitHub()" style="margin-left:auto">🚀 GitHub 배포</button>
     </div>
 
     <!-- 의뢰 카드 -->
@@ -1068,11 +1067,19 @@ function dlvGmail(){
 var _syncTimer=null;
 var _syncSha=null;
 
+/* 저장소가 공개라서 의뢰 데이터를 GitHub에 올리지 않는다. 비공개 저장이 생길 때까지 다시 켜지 말 것. */
+var PUBLIC_UPLOAD=false;
+
 function scheduleSync(){
   var ind=document.getElementById('syncIndicator');
   if(ind) ind.style.display='flex';
   var dot=document.getElementById('syncDot');
   var lbl=document.getElementById('syncLabel');
+  if(!PUBLIC_UPLOAD){
+    if(dot) dot.style.background='var(--green)';
+    if(lbl) lbl.textContent='이 브라우저에 저장됨';
+    return;
+  }
   if(dot) dot.style.background='var(--yellow)';
   if(lbl) lbl.textContent='동기화 중...';
   if(_syncTimer) clearTimeout(_syncTimer);
@@ -1080,6 +1087,7 @@ function scheduleSync(){
 }
 
 async function autoSyncData(){
+  if(!PUBLIC_UPLOAD) return;
   var c=_ghCfg();
   if(!c.token||!c.user||!c.repo) return;
   var dot=document.getElementById('syncDot');
@@ -1152,6 +1160,7 @@ async function _ghGetSha(u,r,t,path){
     if(!res.ok)return null; return (await res.json()).sha||null;
   }catch(e){return null;}}
 async function deployToGitHub(){
+  if(!PUBLIC_UPLOAD){ showToast('🔒 공개 저장소라 의뢰 배포를 껐어요'); return; }
   var c=_ghCfg();
   if(!c.token){ openGhModal(); showToast('⚙️ GitHub 설정 먼저 입력해주세요'); return; }
   showToast('🚀 배포 중...');
